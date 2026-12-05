@@ -160,7 +160,7 @@ nav a.on{background:#1a1d24;color:#fff}
 /* hero */
 .w>.hero3:first-child{margin-top:-24px}
 .hero3{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);min-height:calc(100vh - 58px);display:flex;align-items:center;
- background:linear-gradient(180deg,rgba(7,8,11,0) 55%,#07080b 100%),linear-gradient(90deg,rgba(5,6,9,.94) 0%,rgba(5,6,9,.88) 50%,rgba(5,6,9,.80) 100%),url("img/estadio-rojo.jpg") center 30%/cover no-repeat,#07080b;border-bottom:1px solid #2A2F3A}
+ background:linear-gradient(180deg,rgba(7,8,11,0) 55%,#07080b 100%),linear-gradient(90deg,rgba(5,6,9,.94) 0%,rgba(5,6,9,.88) 50%,rgba(5,6,9,.80) 100%),var(--bg-hero) center 30%/cover no-repeat,#07080b;border-bottom:1px solid #2A2F3A}
 .hin{max-width:1180px;width:100%;margin:auto;padding:80px 18px 60px}
 .hero3 .eye{color:#94A3B8;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
 .hero3 h1{font-size:clamp(44px,8vw,104px);line-height:.95;margin:22px 0 22px;max-width:1000px;color:#F8FAFC}
@@ -214,7 +214,7 @@ footer.ft{background:#050608}footer.ft a:hover{color:#fff}
 .feat figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
 .feat h2{font-size:clamp(30px,4.4vw,56px);line-height:1.02;margin:8px 0 18px}.feat h2::before{display:none}
 .feat p{color:#CBD5E1;font-size:clamp(16px,1.5vw,19px);line-height:1.6;max-width:560px;margin:0 0 26px}
-.final{background:linear-gradient(180deg,rgba(5,6,9,.9),rgba(5,6,9,.86)),url("img/aficion-roja.jpg") center/cover no-repeat}
+.final{background:linear-gradient(180deg,rgba(5,6,9,.9),rgba(5,6,9,.86)),var(--bg-final) center/cover no-repeat}
 @media(max-width:900px){.hin{grid-template-columns:1fr}.hpic{display:none}.hero3{background-position:center}.feat,.feat.rev{grid-template-columns:1fr;gap:24px}.feat.rev figure{order:0}.feat figure{aspect-ratio:4/3}}
 </style></head><body>
 <header><div class="hb"><a class="logo" href="#/">MARIO MURILLO <span>GONZÁLEZ</span></a>
@@ -432,6 +432,8 @@ const door=(h,k,t,d)=>`<a class="btn" href="#/${h}" style="padding:20px"><span c
 
 const IC={"ent": "<path d=\"M4 20V10l8-6 8 6v10\"/><path d=\"M9 20v-6h6v6\"/>", "aca": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8V5h10v3\"/><path d=\"M3 13h18\"/>", "pap": "<circle cx=\"9\" cy=\"7\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6\"/><path d=\"M14 20c0-2.5 1.4-4.5 3-4.5s4 1.5 4 4.5\"/>", "jug": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 5h-5L8 10z\"/>"};
 const door2=(h,ic,t,d)=>`<a class="door" href="#/${h}"><div class="ic"><svg viewBox="0 0 24 24">${IC[ic]}</svg></div><b>${t}</b><span>${d}</span><div class="go">Entrar →</div></a>`;
+const P=(()=>{const l=location.pathname.split('/').pop();return (!l||l.includes('.'))?'':l+'/'})();
+document.documentElement.style.setProperty('--bg-hero',`url("${P}img/estadio-rojo.jpg")`);document.documentElement.style.setProperty('--bg-final',`url("${P}img/aficion-roja.jpg")`);
 const REDES={facebook:'',instagram:'',x:''}; // ← pega aquí los enlaces de tus redes
 const WA=(m)=>`https://wa.me/526371377861?text=${enc(m)}`;
 const GAL=[['1','Análisis táctico en sesión'],['2','Dirección en partido oficial'],['3','Formación y desarrollo juvenil'],['4','Pizarra táctica'],['5','Premiación y títulos'],['6','Video análisis con el equipo']];
@@ -442,17 +444,17 @@ V.home=()=>`<section class="hero3"><div class="hin"><div class="hl">
 <p class="vp">Construyo jugadores y equipos con un sistema medible: diagnóstico por jugador, idea de juego traducida en fundamentos y ejercicios, y avance comprobado en video.</p>
 <div class="acts"><a class="bsv" target="_blank" rel="noopener" href="${WA('Hola Mario, me gustaría agendar un diagnóstico')}">Agendar diagnóstico</a><a class="bol" href="#/metodologia">Ver metodología</a></div>
 <div class="mets"><div><b>PRO</b><span>Licencia FMF</span></div><div><b>100 %</b><span>Metodología medible</span></div><div><b>MBP</b><span>4 certificaciones</span></div></div>
-</div><figure class="hpic"><img src="img/estadio-rojo.jpg" alt="Estadio de noche"><figcaption>Noche de partido</figcaption></figure></div></section>
+</div><figure class="hpic"><img src="${P}img/estadio-rojo.jpg" alt="Estadio de noche"><figcaption>Noche de partido</figcaption></figure></div></section>
 <section class="sec"><div class="sechead"><div><div class="kick">Pilares</div><h2>Cómo trabajo</h2></div></div><div class="pills">
 <a href="#/modelo" class="pil"><span class="tg">Filosofía de juego</span><p>Juego asociativo: posesión con intención y presión tras pérdida.</p></a>
 <a href="#/papas" class="pil"><span class="tg">Desarrollo juvenil</span><p>Cada niño evaluado y con un plan según su etapa.</p></a>
 <a href="#/entrenadores" class="pil"><span class="tg">Estrategia</span><p>Tu idea de juego convertida en fundamentos y semana de trabajo.</p></a>
 <a href="#/academias" class="pil"><span class="tg">Liderazgo</span><p>Dirección de staff, academias y proyectos deportivos.</p></a></div></section>
-<section class="feat"><figure><img src="img/raices.jpg" alt="Cancha del juego de pelota"></figure><div><div class="kick">Raíces</div><h2>El juego de pelota nació en esta tierra.</h2><p>Formamos con identidad: disciplina, respeto por el juego y orgullo de dónde venimos. La metodología es moderna; el carácter es nuestro.</p><a class="bol" href="#/academias">Proyecto de academia</a></div></section>
+<section class="feat"><figure><img src="${P}img/raices.jpg" alt="Cancha del juego de pelota"></figure><div><div class="kick">Raíces</div><h2>El juego de pelota nació en esta tierra.</h2><p>Formamos con identidad: disciplina, respeto por el juego y orgullo de dónde venimos. La metodología es moderna; el carácter es nuestro.</p><a class="bol" href="#/academias">Proyecto de academia</a></div></section>
 <section class="sec"><div class="sechead"><div><div class="kick">Galería</div><h2>En la cancha</h2></div><div class="gnav"><button onclick="galMove(-1)" aria-label="Anterior">‹</button><button onclick="galMove(1)" aria-label="Siguiente">›</button></div></div>
-<div class="gtrack">${GAL.map(([n,c])=>`<figure class="gi"><div class="gimg"><div class="gph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto ${n}</span></div><img src="galeria/${n}.jpg" alt="${E(c)}" onerror="this.remove()"></div><figcaption>${E(c)}</figcaption></figure>`).join('')}</div></section>
+<div class="gtrack">${GAL.map(([n,c])=>`<figure class="gi"><div class="gimg"><div class="gph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto ${n}</span></div><img src="${P}galeria/${n}.jpg" alt="${E(c)}" onerror="this.remove()"></div><figcaption>${E(c)}</figcaption></figure>`).join('')}</div></section>
 <section class="sec"><div class="sechead"><div><div class="kick">Plataforma</div><h2>¿Quién eres?</h2></div><p>Una plataforma, cuatro puertas.</p></div><div class="doors">${door2('entrenadores','ent','Entrenadores','Tu idea de juego en fundamentos, ejercicios y plan semanal.')}${door2('academias','aca','Socios y academias','Abrir, integrarte o que yo administre tu academia.')}${door2('papas','pap','Familias','Cómo se evalúa a tu hijo y cómo ver su avance.')}${door2('jugadores','jug','Jugadores','Tu posición o tu estilo, con ejercicios individuales.')}</div></section>
-<section class="feat rev"><figure><img src="img/grada-sepia.jpg" alt="Afición en la grada"></figure><div><div class="kick">Pasión con método</div><h2>La grada se gana en la cancha.</h2><p>Cada partido se graba, cada acción se analiza y cada jugador sabe qué mejorar. Emoción en la tribuna, rigor en el entrenamiento.</p><a class="bol" href="#/evaluacion">Cómo evaluamos</a></div></section>
+<section class="feat rev"><figure><img src="${P}img/grada-sepia.jpg" alt="Afición en la grada"></figure><div><div class="kick">Pasión con método</div><h2>La grada se gana en la cancha.</h2><p>Cada partido se graba, cada acción se analiza y cada jugador sabe qué mejorar. Emoción en la tribuna, rigor en el entrenamiento.</p><a class="bol" href="#/evaluacion">Cómo evaluamos</a></div></section>
 <section class="sec two2"><div><div class="kick">Trayectoria</div><h2>Resultados</h2><div class="tl1">
 <div class="card"><div class="yr">Fútbol base FMF · Liga MX</div><h3>Campeón y subcampeón</h3><div class="sm mu">«Mi Comunidad», Tijuana, con carta de recomendación oficial.</div></div>
 <div class="card"><div class="yr">Liga amateur Romero Manzo</div><h3>Campeón y ascenso</h3><div class="sm mu">De Segunda Premier a Liga Premier.</div></div>
