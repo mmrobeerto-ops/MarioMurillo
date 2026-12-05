@@ -1,2 +1,2 @@
 Pon aquí tus fotos: 1.jpg a 6.jpg (formato horizontal 4:3).
-Y la foto del estadio como ../estadio.jpg (junto a index.html).
+Las fotos de fondo están en ../img/.
